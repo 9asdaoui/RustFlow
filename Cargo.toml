@@ -1,0 +1,50 @@
+[package]
+name = "rustflow"
+version = "0.1.0"
+edition = "2021"
+authors = ["RustFlow Team"]
+description = "A high-performance streaming data processing library for Rust"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/rustflow/rustflow"
+keywords = ["streaming", "data-processing", "async", "pipeline"]
+categories = ["asynchronous", "data-structures"]
+readme = "README.md"
+
+# Core dependencies
+[dependencies]
+tokio = { version = "1.0", features = ["full"] }
+thiserror = "1.0"
+async-trait = "0.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+num_cpus = "1.0"
+
+# Development dependencies
+[dev-dependencies]
+tokio-test = "0.4"
+criterion = { version = "0.5", features = ["html_reports"] }
+tracing-test = "0.2"
+
+# Benchmarking
+[[bench]]
+name = "stream_benchmark"
+harness = false
+
+# Linting and formatting configuration
+[lints.rust]
+unused_imports = "warn"
+unused_variables = "warn"
+dead_code = "warn"
+unused_must_use = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+# Allow some pedantic lints that might be too strict
+module_name_repetitions = "allow"
+similar_names = "allow"
+too_many_lines = "allow"
+missing_errors_doc = "allow"

@@ -1,0 +1,300 @@
+---
+
+# 🟣 **EPIC 1 — Architecture & Project Setup**
+
+### ✅ **Task 1.1 — Define core engine architecture** *(COMPLETED)*
+
+**Description:**
+
+Design how data flows inside the library: producers → pipeline → operators → sinks.
+
+Define modules: engine, operators, buffers, connectors, errors.
+
+**You will use:** diagrams, Rust traits design, architecture notes.
+
+**✅ DELIVERABLES COMPLETED:**
+- ✅ Complete architecture documentation (docs/architecture.md)
+- ✅ Core trait system design (docs/traits.md) 
+- ✅ Production-grade error handling (docs/error_handling.md)
+- ✅ Detailed module organization (docs/modules.md)
+- ✅ Enhanced with async support, backpressure, and type safety
+
+---
+
+### **Task 1.2 — Create Rust project structure**
+
+**Description:**
+
+Initialize Cargo workspace with folders: `src/core`, `src/operators`, `src/connectors`, `src/utils`.
+
+Configure Clippy + Rustfmt.
+
+**You will use:** Cargo, Rust toolchain.
+
+---
+
+### **Task 1.3 — Select async runtime and event loop strategy**
+
+**Description:**
+
+Choose Tokio as the async runtime. Define how async tasks communicate and schedule work.
+
+**You will use:** Tokio, async/await, mpsc channels.
+
+---
+
+---
+
+# 🔵 **EPIC 2 — Core Engine Implementation**
+
+### **Task 2.1 — Implement Stream struct and pipeline builder**
+
+**Description:**
+
+Create the core `Stream<T>` type.
+
+Allow chaining of operators using builder pattern.
+
+Example:
+
+```rust
+Stream::from(source).map(...).filter(...).window(...);
+
+```
+
+**You will use:** Rust generics, traits, builder pattern.
+
+---
+
+### **Task 2.2 — Implement internal event loop**
+
+**Description:**
+
+Create the processing loop that receives events, applies operators, and forwards them to sinks.
+
+**You will use:** Tokio tasks, async channels, event dispatching.
+
+---
+
+### **Task 2.3 — Implement backpressure mechanism**
+
+**Description:**
+
+Prevent memory overflow when the producer is faster than consumer.
+
+Use bounded channels and slow-down strategy.
+
+**You will use:** Tokio bounded channels, async backpressure patterns.
+
+---
+
+### **Task 2.4 — Implement metrics (latency & throughput)**
+
+**Description:**
+
+Add internal tracking of processed events per second and average delay.
+
+**You will use:** Instant timers, counters, optional metrics struct.
+
+---
+
+---
+
+# 🟡 **EPIC 3 — Operator System (Transformation Functions)**
+
+### **Task 3.1 — Implement stateless operators**
+
+**Description:**
+
+Add the following operator methods:
+
+- `.map()` → transform each event
+- `.filter()` → keep or remove events
+- `.flat_map()` → expand one event into many
+    
+    **You will use:** closures, generics, operator traits.
+    
+
+---
+
+### **Task 3.2 — Implement stateful operators**
+
+**Description:**
+
+Maintain state between events, like counters or aggregations.
+
+Operators:
+
+- `.reduce()`
+- `.scan()`
+- `.group_by()` (optional)
+    
+    **You will use:** state containers, mutable async state, Arc<Mutex>.
+    
+
+---
+
+### **Task 3.3 — Implement windowing system**
+
+**Description:**
+
+Add time/size-based windows:
+
+- Tumbling window (fixed size)
+- Sliding window (overlapping)
+    
+    Add watermark support for late events.
+    
+    **You will use:** timers, window buffer structs, async intervals.
+    
+
+---
+
+---
+
+# 🔴 **EPIC 4 — Connectors (Sources & Sinks)**
+
+### **Task 4.1 — Implement File Source Connector**
+
+**Description:**
+
+Read log files line-by-line continuously.
+
+Detect new lines (tail -f behavior).
+
+Support file rotation.
+
+**You will use:** async file I/O, BufReader, polling.
+
+---
+
+### **Task 4.2 — Implement TCP/Socket Source**
+
+**Description:**
+
+Create streams that read events from TCP sockets.
+
+Support reconnecting automatically.
+
+**You will use:** Tokio TCP client/server, async read loops.
+
+---
+
+### **Task 4.3 — Implement HTTP/WebSocket Source**
+
+**Description:**
+
+Receive events from web APIs or WebSockets.
+
+**You will use:** reqwest for HTTP, tokio-tungstenite for WebSocket.
+
+---
+
+### **Task 4.4 — Implement Sinks (Outputs)**
+
+**Description:**
+
+Allow users to output processed data to:
+
+- Console
+- File
+- Custom function callback
+    
+    **You will use:** writers, async file operations, trait-based sinks.
+    
+
+---
+
+---
+
+# 🟢 **EPIC 5 — Testing, Benchmarking, Optimization**
+
+### **Task 5.1 — Unit test all core modules**
+
+**Description:**
+
+Write tests for the engine, operators, and connectors.
+
+**You will use:** Rust test framework, mock connectors.
+
+---
+
+### **Task 5.2 — Integration tests for streaming pipelines**
+
+**Description:**
+
+Create full pipelines and test real event flow.
+
+Test windows, reduce, backpressure.
+
+**You will use:** synthetic test streams.
+
+---
+
+### **Task 5.3 — Build benchmark suite**
+
+**Description:**
+
+Measure:
+
+- Events per second
+- Latency under load
+- Memory consumption
+    
+    **You will use:** criterion.rs or a custom benchmark runner.
+    
+
+---
+
+### **Task 5.4 — Optimize hot paths**
+
+**Description:**
+
+Profile code to remove bottlenecks in:
+
+- Event dispatch
+- Operator chain
+- Buffering
+    
+    **You will use:** `cargo flamegraph`, optimizations, memory tuning.
+    
+
+---
+
+---
+
+# ⚫ **EPIC 6 — Documentation, Packaging, Release**
+
+### **Task 6.1 — Write full API documentation**
+
+**Description:**
+
+Document all methods with usage examples.
+
+Provide minimal quickstart tutorial.
+
+**You will use:** Rustdoc, rendered documentation.
+
+---
+
+### **Task 6.2 — Create real examples folder**
+
+**Description:**
+
+Add example pipelines like:
+
+- File → filter → map → console
+- TCP → window → reduce → output
+    
+    **You will use:** runnable `.rs` files.
+    
+
+---
+
+### **Task 6.3 — Publish crate**
+
+**Description:**
+
+Prepare version 1.0, upload to crates.io.
+
+**You will use:** cargo package, semantic versioning.
